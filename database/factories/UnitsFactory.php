@@ -19,7 +19,7 @@ class UnitsFactory extends Factory
     {
         return [
             'nama_unit' => $this->faker->word(),
-            'deskripsi' => $this->faker->sentence(),
+            'symbol_unit' => $this->faker->sentence(),
             'created_at' => now(),
             'updated_at' => now(),
         ];

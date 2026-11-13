@@ -20,16 +20,9 @@ class ProductsTable
                     ->searchable(),
                 TextColumn::make('barcode')
                     ->searchable(),
-                TextColumn::make('kategori_id')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('supplier_id')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('unit_id')
-                    ->numeric()
-                    ->sortable(),
                 TextColumn::make('nama_produk')
+                    ->searchable(),
+                TextColumn::make('supplier.nama_supplier')
                     ->searchable(),
                 TextColumn::make('gambar')
                     ->searchable(),

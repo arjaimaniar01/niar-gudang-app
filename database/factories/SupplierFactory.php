@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Models\supplier;
+use App\Models\Supplier;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -20,7 +20,9 @@ class SupplierFactory extends Factory
         return [
             'nama_supplier' => $this->faker->company(),
             'alamat' => $this->faker->address(),
-            'no_telepon' => $this->faker->phoneNumber(),
+            'no_telp' => $this->faker->phoneNumber(),
+            'email' => $this->faker->unique()->safeEmail(),
+            'notes' => $this->faker->sentence(),
             'created_at' => now(),
             'updated_at' => now(),
         ];

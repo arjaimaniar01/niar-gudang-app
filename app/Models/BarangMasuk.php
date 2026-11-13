@@ -9,15 +9,24 @@ class BarangMasuk extends Model
 {
     public function product()
     {
-        return $this->belongsTo(Product::class);
+        return $this->belongsTo(Product::class, 'nama_produk');
     }
     public function supplier()
     {
-        return $this->belongsTo(Supplier::class);
+        return $this->belongsTo(Supplier::class, 'nama_supplier');
+    }
+    public function kategori(){
+        return $this->belongsTo(Kategori::class, 'nama_kategori');
+    }
+    public function unit(){
+        return $this->belongsTo(Units::class, 'nama_unit');
     }
      protected $fillable = [
         'id_transaksi',
         'tipe_transaksi',
+        'kode_transaksi',
+        'nama_kategori',
+        'nama_unit',
         'nama_produk',
         'jumlah_masuk',
         'harga_beli',

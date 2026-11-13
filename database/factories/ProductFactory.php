@@ -2,7 +2,11 @@
 
 namespace Database\Factories;
 
-use App\Models\KategoriProduct;
+use App\Models\Kategori;
+use App\Models\Product;
+use App\Models\Units;
+use App\Models\Supplier;
+
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -20,8 +24,10 @@ class ProductFactory extends Factory
         return [
             'sku' => $this->faker->unique()->word(),
             'barcode' => $this->faker->unique()->ean13(),
-            'kategori' => $this->faker->word(),
-            'unit' => $this->faker->randomElement(['pcs', 'box', 'kg', 'liter']),
+            // Mengambil ID acak yang sudah ada, atau membuat data baru jika kosong:
+            'nama_kategori' => Kategori::inRandomOrder()->first()->value('id') ?? Kategori::factory(),
+            'nama_supplier' => Supplier::inRandomOrder()->first()->value('id') ?? Supplier::factory(),
+            'nama_unit' => Units::inRandomOrder()->first()->value('id') ?? Units::factory(),
             'nama_produk' => $this->faker->word(),
             'deskripsi' => $this->faker->sentence(),
             'gambar' => $this->faker->imageUrl(),

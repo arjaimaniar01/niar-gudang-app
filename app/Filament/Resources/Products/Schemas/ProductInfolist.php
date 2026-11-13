@@ -14,13 +14,10 @@ class ProductInfolist
                 TextEntry::make('sku')
                     ->label('SKU'),
                 TextEntry::make('barcode'),
-                TextEntry::make('kategori_id')
-                    ->numeric(),
-                TextEntry::make('supplier_id')
-                    ->numeric(),
-                TextEntry::make('unit_id')
-                    ->numeric(),
-                TextEntry::make('nama_produk'),
+                TextEntry::make('product.nama_produk'),
+                TextEntry::make('kategori.nama_kategori'),
+                TextEntry::make('unit.nama_unit'),
+                TextEntry::make('supplier.nama_supplier'),
                 TextEntry::make('deskripsi')
                     ->placeholder('-')
                     ->columnSpanFull(),

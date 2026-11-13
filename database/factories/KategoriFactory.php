@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 /**
  * @extends Factory<Product>
  */
-class KategoriProdukFactory extends Factory
+class KategoriFactory extends Factory
 {
     /**
      * Define the model's default state.

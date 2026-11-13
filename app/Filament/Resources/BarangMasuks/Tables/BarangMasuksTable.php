@@ -19,8 +19,13 @@ class BarangMasuksTable
                     ->searchable(),
                 TextColumn::make('tipe_transaksi')
                     ->searchable(),
-                TextColumn::make('product_id')
-                    ->numeric()
+                TextColumn::make('product.nama_produk')
+                    ->label('Produk')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('kategori.nama_kategori')
+                    ->label('Kategori')
+                    ->searchable()
                     ->sortable(),
                 TextColumn::make('jumlah_masuk')
                     ->numeric()
@@ -31,7 +36,7 @@ class BarangMasuksTable
                 TextColumn::make('harga_jual')
                     ->numeric()
                     ->sortable(),
-                TextColumn::make('supplier.name')
+                TextColumn::make('supplier.nama_supplier')
                     ->label('Supplier')
                     ->searchable(),
                 TextColumn::make('created_at')

@@ -25,12 +25,12 @@ class Product extends Model
 
     public function barangMasuk()
     {
-        return $this->hasMany(BarangMasuk::class);
+        return $this->hasMany(BarangMasuk::class, 'nama_produk');
     }
 
     public function barangKeluar()
     {
-        return $this->hasMany(BarangKeluar::class);
+        return $this->hasMany(BarangKeluar::class, 'nama_produk', 'nama_produk');
     }
 
     protected $fillable = [

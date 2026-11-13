@@ -13,15 +13,15 @@ class BarangMasukInfolist
             ->components([
                 TextEntry::make('kode_transaksi'),
                 TextEntry::make('tipe_transaksi'),
-                TextEntry::make('product_id')
-                    ->numeric(),
+                TextEntry::make('product.nama_produk'),
+                TextEntry::make('kategori.nama_kategori'),
+                TextEntry::make('unit.nama_unit'),
+                TextEntry::make('supplier.nama_supplier'),
                 TextEntry::make('jumlah_masuk')
                     ->numeric(),
                 TextEntry::make('harga_beli')
                     ->numeric(),
                 TextEntry::make('harga_jual')
-                    ->numeric(),
-                TextEntry::make('supplier_id')
                     ->numeric(),
                 TextEntry::make('keterangan')
                     ->placeholder('-'),
