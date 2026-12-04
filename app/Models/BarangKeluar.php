@@ -47,7 +47,7 @@ class BarangKeluar extends Model
         'nama_supplier',
         'nama_kategori',
         'nama_unit',
-        'jumlah_masuk',
+        'jumlah_keluar',
         'harga_beli',
         'harga_jual',
         'keterangan',

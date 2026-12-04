@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id();
             $table->string('kode_transaksi')->unique();
             $table->string('tipe_transaksi');
-          $table->foreignId('nama_kategori')->constrained('kategoris')->onDelete('cascade');
-            $table->foreignId('nama_supplier')->constrained('suppliers')->onDelete('cascade');
-            $table->foreignId('nama_unit')->constrained('units')->onDelete('cascade');
-            $table->foreignId('nama_produk')->constrained('products')->onDelete('cascade');
+            $table->foreignId('nama_kategori')->constrained('kategoris')->restrictOnDelete();
+            $table->foreignId('nama_supplier')->constrained('suppliers')->restrictOnDelete();
+            $table->foreignId('nama_unit')->constrained('units')->restrictOnDelete();
+            $table->foreignId('nama_produk')->constrained('products')->restrictOnDelete();
             $table->integer('jumlah_masuk');
             $table->decimal('harga_beli', 10, 2);
             $table->decimal('harga_jual', 10, 2);

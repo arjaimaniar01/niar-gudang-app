@@ -22,7 +22,7 @@ class BarangKeluarsTable
                 TextColumn::make('product.name')
                     ->label('Product')
                     ->searchable(),
-                TextColumn::make('jumlah_masuk')
+                TextColumn::make('jumlah_keluar')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('harga_beli')
