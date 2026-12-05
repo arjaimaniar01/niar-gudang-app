@@ -11,11 +11,13 @@ class EditBarangMasuk extends EditRecord
 {
     protected static string $resource = BarangMasukResource::class;
 
+    protected ?bool $hasDatabaseTransactions = true;
+
     protected function getHeaderActions(): array
     {
         return [
             ViewAction::make(),
-            DeleteAction::make(),
+            DeleteAction::make()->databaseTransaction(),
         ];
     }
 }

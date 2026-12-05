@@ -10,10 +10,12 @@ class EditBarangKeluar extends EditRecord
 {
     protected static string $resource = BarangKeluarResource::class;
 
+    protected ?bool $hasDatabaseTransactions = true;
+
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            DeleteAction::make()->databaseTransaction(),
         ];
     }
 }

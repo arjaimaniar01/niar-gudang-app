@@ -2,13 +2,15 @@
 
 namespace App\Filament\Resources\Products\Tables;
 
+use App\Models\Product;
+use App\Services\RiwayatStokService;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Filament\Actions\Action;
 
 class ProductsTable
 {
@@ -50,24 +52,16 @@ class ProductsTable
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make(),
-            ])
-            ->recordActions([
                 Action::make('riwayat')
                     ->label('Riwayat Stok')
                     ->icon('heroicon-o-clock')
                     ->color('info')
-                    ->modalHeading(fn ($record) =>
-                        'Riwayat Stok Produk'
-                    )
-                    ->modalContent(fn ($record) =>
-                        view('filament.products.riwayat-stok', [
-                            'produk' => $record,
-                            'riwayat' => app(RiwayatStokService::class)
-                                ->getRiwayat($record->id),
-                            'stok' => app(RiwayatStokService::class)
-                                ->getStokSekarang($record->id),
-                        ])
-                    )
+                    ->modalHeading(fn (Product $record): string => "Riwayat Stok: {$record->nama_produk}")
+                    ->modalContent(fn (Product $record) => view('filament.riwayat-stoks.riwayat-stok', [
+                        'produk' => $record,
+                        'riwayat' => app(RiwayatStokService::class)->getRiwayat($record->id),
+                        'stok' => app(RiwayatStokService::class)->getStokSekarang($record->id),
+                    ]))
                     ->modalSubmitAction(false)
                     ->modalCancelActionLabel('Tutup'),
             ])

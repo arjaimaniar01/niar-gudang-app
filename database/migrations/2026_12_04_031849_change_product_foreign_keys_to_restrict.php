@@ -11,22 +11,6 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('restrict', function (Blueprint $table) {
-            //
-        });
-    }
-
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::table('restrict', function (Blueprint $table) {
-            //
-        });
-    }
-    public function up():void
-    {
         Schema::table('barang_masuks', function (Blueprint $table) {
             $table->dropForeign(['nama_produk']);
 
@@ -43,6 +27,27 @@ return new class extends Migration
                 ->references('id')
                 ->on('products')
                 ->restrictOnDelete();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('barang_masuks', function (Blueprint $table) {
+            $table->dropForeign(['nama_produk']);
+
+            $table->foreign('nama_produk')
+                ->references('id')
+                ->on('products')
+                ->cascadeOnDelete();
+        });
+
+        Schema::table('barang_keluars', function (Blueprint $table) {
+            $table->dropForeign(['nama_produk']);
+
+            $table->foreign('nama_produk')
+                ->references('id')
+                ->on('products')
+                ->cascadeOnDelete();
         });
     }
 };

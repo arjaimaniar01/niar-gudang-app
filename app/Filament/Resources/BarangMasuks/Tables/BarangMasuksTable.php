@@ -53,11 +53,11 @@ class BarangMasuksTable
             ])
             ->recordActions([
                 ViewAction::make(),
-                EditAction::make(),
+                EditAction::make()->databaseTransaction(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()->databaseTransaction(),
                 ]),
             ]);
     }

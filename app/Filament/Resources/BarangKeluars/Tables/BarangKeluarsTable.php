@@ -1,25 +1,28 @@
 <?php
 
 namespace App\Filament\Resources\BarangKeluars\Tables;
-use Filament\Actions\ViewAction;
+
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-
 
 class BarangKeluarsTable
 {
     public static function configure(Table $table): Table
     {
-       return $table
+        return $table
             ->columns([
                 TextColumn::make('kode_transaksi')
                     ->searchable(),
                 TextColumn::make('tipe_transaksi')
                     ->searchable(),
-                TextColumn::make('product.name')
+                TextColumn::make('supplier.nama_supplier')
+                    ->label('Supplier')
+                    ->searchable(),
+                TextColumn::make('product.nama_produk')
                     ->label('Product')
                     ->searchable(),
                 TextColumn::make('jumlah_keluar')
@@ -31,11 +34,6 @@ class BarangKeluarsTable
                 TextColumn::make('harga_jual')
                     ->numeric()
                     ->sortable(),
-                TextColumn::make('supplier.name')
-                    ->label('Supplier')
-                    ->searchable(),
-                TextColumn::make('keterangan')
-                    ->searchable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -50,11 +48,11 @@ class BarangKeluarsTable
             ])
             ->recordActions([
                 ViewAction::make(),
-                EditAction::make(),
+                EditAction::make()->databaseTransaction(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()->databaseTransaction(),
                 ]),
             ]);
     }

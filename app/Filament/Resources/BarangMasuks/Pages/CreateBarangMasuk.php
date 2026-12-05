@@ -8,4 +8,6 @@ use Filament\Resources\Pages\CreateRecord;
 class CreateBarangMasuk extends CreateRecord
 {
     protected static string $resource = BarangMasukResource::class;
+
+    protected ?bool $hasDatabaseTransactions = true;
 }

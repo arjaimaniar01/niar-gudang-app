@@ -2,9 +2,9 @@
 
 namespace App\Filament\Resources\RiwayatStoks\Tables;
 
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
+use App\Models\Product;
+use App\Services\RiwayatStokService;
+use Filament\Actions\Action;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -14,42 +14,34 @@ class RiwayatStoksTable
     {
         return $table
             ->columns([
+                TextColumn::make('sku')
+                    ->label('SKU')
+                    ->searchable(),
                 TextColumn::make('nama_produk')
+                    ->label('Nama Produk')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('supplier.nama_supplier')
+                    ->label('Supplier')
+                    ->searchable(),
+                TextColumn::make('stock')
+                    ->label('Stok')
                     ->numeric()
                     ->sortable(),
-                TextColumn::make('tanggal_transaksi')
-                    ->dateTime()
-                    ->sortable(),
-                TextColumn::make('jenis_transaksi')
-                    ->badge(),
-                TextColumn::make('jumlah_transaksi')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('stok_awal')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('stok_akhir')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-            ])
-            ->filters([
-                //
             ])
             ->recordActions([
-                EditAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
+                Action::make('lihat_riwayat')
+                    ->label('Lihat Riwayat')
+                    ->icon('heroicon-o-clock')
+                    ->color('info')
+                    ->modalHeading(fn (Product $record): string => "Riwayat Stok: {$record->nama_produk}")
+                    ->modalContent(fn (Product $record) => view('filament.riwayat-stoks.riwayat-stok', [
+                        'produk' => $record,
+                        'riwayat' => app(RiwayatStokService::class)->getRiwayat($record->id),
+                        'stok' => app(RiwayatStokService::class)->getStokSekarang($record->id),
+                    ]))
+                    ->modalSubmitAction(false)
+                    ->modalCancelActionLabel('Tutup'),
             ]);
     }
 }

@@ -3,25 +3,60 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\DB;
 
 class BarangMasuk extends Model
 {
-    public function product()
+    protected static function booted(): void
+    {
+        static::created(function (BarangMasuk $barangMasuk): void {
+            Product::adjustStock((int) $barangMasuk->nama_produk, (int) $barangMasuk->jumlah_masuk);
+        });
+
+        static::updated(function (BarangMasuk $barangMasuk): void {
+            if (! $barangMasuk->wasChanged(['nama_produk', 'jumlah_masuk'])) {
+                return;
+            }
+
+            DB::transaction(function () use ($barangMasuk): void {
+                Product::adjustStock(
+                    (int) $barangMasuk->getOriginal('nama_produk'),
+                    -(int) $barangMasuk->getOriginal('jumlah_masuk'),
+                );
+                Product::adjustStock(
+                    (int) $barangMasuk->nama_produk,
+                    (int) $barangMasuk->jumlah_masuk,
+                );
+            });
+        });
+
+        static::deleted(function (BarangMasuk $barangMasuk): void {
+            Product::adjustStock((int) $barangMasuk->nama_produk, -(int) $barangMasuk->jumlah_masuk);
+        });
+    }
+
+    public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class, 'nama_produk');
     }
-    public function supplier()
+
+    public function supplier(): BelongsTo
     {
         return $this->belongsTo(Supplier::class, 'nama_supplier');
     }
-    public function kategori(){
+
+    public function kategori(): BelongsTo
+    {
         return $this->belongsTo(Kategori::class, 'nama_kategori');
     }
-    public function unit(){
+
+    public function unit(): BelongsTo
+    {
         return $this->belongsTo(Units::class, 'nama_unit');
     }
-     protected $fillable = [
+
+    protected $fillable = [
         'id_transaksi',
         'tipe_transaksi',
         'kode_transaksi',
@@ -30,9 +65,8 @@ class BarangMasuk extends Model
         'nama_produk',
         'jumlah_masuk',
         'harga_beli',
-        'harga_jual',  
+        'harga_jual',
         'nama_supplier',
         'keterangan',
-        // tambahkan kolom lain jika ada (misal: 'keterangan' atau 'singkatan')
     ];
 }

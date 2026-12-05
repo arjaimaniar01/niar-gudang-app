@@ -5,16 +5,42 @@ namespace App\Models;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\DB;
 
 class BarangKeluar extends Model
 {
-    //No Barang Keluar
-    protected static function booted(){
-        static::creating(function ($model){
-            if (empty($model->kode_transaksi)) {
-                $model->kode_transaksi = self::generateKodeTransaksi();
+    // No Barang Keluar
+    protected static function booted(): void
+    {
+        static::creating(function (BarangKeluar $barangKeluar): void {
+            if (empty($barangKeluar->kode_transaksi)) {
+                $barangKeluar->kode_transaksi = self::generateKodeTransaksi();
+            }
+        });
+
+        static::created(function (BarangKeluar $barangKeluar): void {
+            Product::adjustStock((int) $barangKeluar->nama_produk, -(int) $barangKeluar->jumlah_keluar);
+        });
+
+        static::updated(function (BarangKeluar $barangKeluar): void {
+            if (! $barangKeluar->wasChanged(['nama_produk', 'jumlah_keluar'])) {
+                return;
             }
 
+            DB::transaction(function () use ($barangKeluar): void {
+                Product::adjustStock(
+                    (int) $barangKeluar->getOriginal('nama_produk'),
+                    (int) $barangKeluar->getOriginal('jumlah_keluar'),
+                );
+                Product::adjustStock(
+                    (int) $barangKeluar->nama_produk,
+                    -(int) $barangKeluar->jumlah_keluar,
+                );
+            });
+        });
+
+        static::deleted(function (BarangKeluar $barangKeluar): void {
+            Product::adjustStock((int) $barangKeluar->nama_produk, (int) $barangKeluar->jumlah_keluar);
         });
     }
 
@@ -23,20 +49,20 @@ class BarangKeluar extends Model
         $tahun = Carbon::now()->format('Y');
         $bulan = Carbon::now()->format('m');
 
-        //ambil transaksi terakhir ditahun berjalan
-        $lasttransaksi = self::whereYear('created_at', $tahun)
-            ->orderBy('created_at', 'desc')
-            ->first();  
-        
-        $nextNumber = 1; // default jika tidak ada transaksi sebelumnya
-        if($lasttransaksi && preg_match('/BK-(\d{4})/', $lasttransaksi->kode_transaksi, $matches)){
+        $lastTransactionCode = self::query()
+            ->whereYear('created_at', $tahun)
+            ->orderByDesc('id')
+            ->value('kode_transaksi');
+
+        $lastNumber = 0;
+
+        if (filled($lastTransactionCode) && preg_match('/^BK\/\d{6}\/(\d+)$/', $lastTransactionCode, $matches)) {
             $lastNumber = (int) $matches[1];
-            $nextNumber = $lastNumber + 1;
         }
 
-        $formatNumber = str_pad($nextNumber, 4, '0', STR_PAD_LEFT);
+        $formatNumber = str_pad((string) ($lastNumber + 1), 4, '0', STR_PAD_LEFT);
 
-        //hasil
+        // hasil
         return "BK/{$tahun}{$bulan}/{$formatNumber}";
     }
 
@@ -52,17 +78,23 @@ class BarangKeluar extends Model
         'harga_jual',
         'keterangan',
     ];
-    public function kategori(){
+
+    public function kategori(): BelongsTo
+    {
         return $this->belongsTo(Kategori::class, 'nama_kategori');
     }
-    public function unit(){
+
+    public function unit(): BelongsTo
+    {
         return $this->belongsTo(Units::class, 'nama_unit');
     }
-    public function product()
+
+    public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class, 'nama_produk');
     }
-    public function supplier()
+
+    public function supplier(): BelongsTo
     {
         return $this->belongsTo(Supplier::class, 'nama_supplier');
     }

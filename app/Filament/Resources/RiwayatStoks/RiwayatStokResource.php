@@ -2,27 +2,33 @@
 
 namespace App\Filament\Resources\RiwayatStoks;
 
-use App\Filament\Resources\RiwayatStoks\Pages\CreateRiwayatStok;
-use App\Filament\Resources\RiwayatStoks\Pages\EditRiwayatStok;
 use App\Filament\Resources\RiwayatStoks\Pages\ListRiwayatStoks;
-use App\Filament\Resources\RiwayatStoks\Schemas\RiwayatStokForm;
 use App\Filament\Resources\RiwayatStoks\Tables\RiwayatStoksTable;
-use App\Models\RiwayatStok;
+use App\Models\Product;
 use BackedEnum;
 use Filament\Resources\Resource;
-use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use UnitEnum;
 
 class RiwayatStokResource extends Resource
 {
-    protected static ?string $model = RiwayatStok::class;
+    protected static ?string $model = Product::class;
+
+    protected static ?string $modelLabel = 'Produk';
+
+    protected static ?string $pluralModelLabel = 'Riwayat Stok';
+
+    protected static ?string $navigationLabel = 'Riwayat Stok';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Laporan';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    public static function form(Schema $schema): Schema
+    public static function getEloquentQuery(): Builder
     {
-        return RiwayatStokForm::configure($schema);
+        return parent::getEloquentQuery()->with('supplier');
     }
 
     public static function table(Table $table): Table
@@ -41,8 +47,6 @@ class RiwayatStokResource extends Resource
     {
         return [
             'index' => ListRiwayatStoks::route('/'),
-            'create' => CreateRiwayatStok::route('/create'),
-            'edit' => EditRiwayatStok::route('/{record}/edit'),
         ];
     }
 }

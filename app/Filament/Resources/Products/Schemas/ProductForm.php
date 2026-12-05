@@ -3,8 +3,8 @@
 namespace App\Filament\Resources\Products\Schemas;
 
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
 class ProductForm
@@ -33,8 +33,13 @@ class ProductForm
                     ->columnSpanFull(),
                 TextInput::make('gambar'),
                 TextInput::make('stock')
+                    ->label(fn (string $operation): string => $operation === 'create' ? 'Stok Awal' : 'Stok Saat Ini')
                     ->required()
-                    ->default('0'),
+                    ->numeric()
+                    ->integer()
+                    ->default('0')
+                    ->minValue(0)
+                    ->disabledOn('edit'),
                 TextInput::make('harga_beli')
                     ->required()
                     ->numeric(),
